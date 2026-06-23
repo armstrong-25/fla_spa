@@ -1,0 +1,67 @@
+// 1. Define your custom variables first
+$themeblue: #384f66;
+$themered: #c83535;
+$myrowbg: beige;
+$navbar-brand-font-family: "Caveat", cursive;
+$bg-green: #d1e7dd;
+
+// 2. Directly override the $theme-colors map variable (No @use configuration needed)
+$theme-colors: (
+  "success": #d1e7dd,
+  "primary": $themered,
+  "rowbg": $myrowbg,
+  "themered": $themered,
+  "themeblue": $themeblue,
+);
+
+// 3. Import Bootstrap using @import so it seamlessly inherits the global maps above
+@import "./node_modules/bootstrap/scss/bootstrap.scss";
+
+// 4. Custom CSS Rules (Keep everything else exactly the same below here)
+#ExploreBtn {
+  --bs-btn-bg: #{$themered};
+  --bs-btn-border-color: #{$themered};
+  --bs-btn-color: #ffffff;
+
+  &:hover {
+    --bs-btn-hover-bg: #{$themeblue};
+    --bs-btn-hover-border-color: #{$themeblue};
+    --bs-btn-hover-color: #ffffff;
+  }
+}
+.hero-box {
+  background-image: url("/images/studyicons.jpeg");
+  background-position: center;
+  background-size: cover;
+}
+.overlay {
+  background-color: rgba(56, 79, 102, 0.12);
+  backdrop-filter: blur(4px);
+  width: 50%;
+  border-radius: 25px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.feature {
+  box-shadow: 3px 3px 4px gray;
+  border-radius: 24px;
+  margin-bottom: 24px;
+  padding: 1.5rem;
+}
+.navbar-brand {
+  font-family: "Times-New-Roman";
+  font-size: 2.2rem;
+  font-weight: 800;
+  word-spacing: 2px;
+  font-style: normal;
+  color: #{$themeblue};
+}
+.logo-subpart {
+  color: #{$themered};
+}
+footer {
+  background-color: #ffffff;
+}
+.card {
+  width: 100%;
+}
